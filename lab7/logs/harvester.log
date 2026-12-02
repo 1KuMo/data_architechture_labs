@@ -1,0 +1,39 @@
+2026-12-02T09:31:12Z START harvester
+2026-12-02T09:31:12Z OK page=1 events=25 total=25
+2026-12-02T09:31:12Z BACKOFF page=2 status=503 attempt=1 sleep=2.32s
+2026-12-02T09:31:15Z RATE LIMIT page=2 status=429 Retry-After=2s
+2026-12-02T09:31:17Z OK page=2 events=25 total=50
+2026-12-02T09:31:17Z OK page=3 events=25 total=75
+2026-12-02T09:31:17Z RATE LIMIT page=4 status=429 Retry-After=2s
+2026-12-02T09:31:19Z BAD JSON page=4 status=200 headers={'Server': 'BaseHTTP/0.6 Python/3.14.9', 'Date': 'Wed, 02 Dec 2026 09:31:19 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '60'} byte_offset=60
+2026-12-02T09:31:19Z RETRY page=4 with strict=1
+2026-12-02T09:31:19Z OK page=4 events=25 total=100
+2026-12-02T09:31:19Z RATE LIMIT page=5 status=429 Retry-After=2s
+2026-12-02T09:31:21Z END page=5 events=0
+2026-12-02T09:31:21Z DONE events=100 file=/home/toadmini/data_architechture_labs/lab7/data/raw/harvested_api.json
+2026-12-02T09:36:21Z START harvester
+2026-12-02T09:36:21Z OK page=1 events=25 total=25
+2026-12-02T09:36:21Z BACKOFF page=2 status=503 attempt=1 sleep=2.22s
+2026-12-02T09:36:24Z RATE LIMIT page=2 status=429 Retry-After=2s
+2026-12-02T09:36:26Z OK page=2 events=25 total=50
+2026-12-02T09:36:26Z OK page=3 events=25 total=75
+2026-12-02T09:36:26Z RATE LIMIT page=4 status=429 Retry-After=2s
+2026-12-02T09:36:28Z BAD JSON page=4 status=200 headers={'Server': 'BaseHTTP/0.6 Python/3.14.9', 'Date': 'Wed, 02 Dec 2026 09:36:28 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '60'} byte_offset=60
+2026-12-02T09:36:28Z RETRY page=4 with strict=1
+2026-12-02T09:36:28Z OK page=4 events=25 total=100
+2026-12-02T09:36:28Z RATE LIMIT page=5 status=429 Retry-After=2s
+2026-12-02T09:36:30Z END page=5 events=0
+2026-12-02T09:36:30Z DONE events=100 file=/home/toadmini/data_architechture_labs/lab7/data/raw/harvested_api.json
+2026-12-02T09:38:44Z START harvester
+2026-12-02T09:38:44Z OK page=1 events=25 total=25
+2026-12-02T09:38:44Z BACKOFF page=2 status=503 attempt=1 sleep=1.17s
+2026-12-02T09:38:45Z RATE LIMIT page=2 status=429 Retry-After=2s
+2026-12-02T09:38:47Z OK page=2 events=25 total=50
+2026-12-02T09:38:47Z OK page=3 events=25 total=75
+2026-12-02T09:38:47Z RATE LIMIT page=4 status=429 Retry-After=2s
+2026-12-02T09:38:49Z BAD JSON page=4 status=200 headers={'Server': 'BaseHTTP/0.6 Python/3.14.9', 'Date': 'Wed, 02 Dec 2026 09:38:49 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '60'} byte_offset=60
+2026-12-02T09:38:49Z RETRY page=4 with strict=1
+2026-12-02T09:38:49Z OK page=4 events=25 total=100
+2026-12-02T09:38:49Z RATE LIMIT page=5 status=429 Retry-After=2s
+2026-12-02T09:38:51Z END page=5 events=0
+2026-12-02T09:38:51Z DONE events=100 file=/home/toadmini/data_architechture_labs/lab7/data/raw/harvested_api.json
