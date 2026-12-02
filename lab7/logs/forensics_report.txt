@@ -74,7 +74,86 @@ ls: cannot access '/proc/42103/fd': No such file or directory
 PID = 42103
 
 Compilation : gcc -Wall -Wextra -O2 src/sensor_daemon.c -o bin/sensor_daemon 
-Running 16 Mo : ( ulimit -v 16384; exec ./bin/sensor_daemon data/raw/daemon_burst.csv > logs/daemon.out 2> logs/daemon.err ) & -> PID 43001
+Running 16 Mo : ( ulimit -v 16384; exec ./bin/sensor_daemon data/raw/daemon_burst.csv > logs/daemon.out 2> logs/daemon.err ) & -> PID 42103
+Run 16 Mo : EXIT=0, stderr vide, 200 lignes ; VmRSS 2236 kB -> 6588 kB en 2 s
+Run 12 Mo : ( ulimit -v 12288; ... daemon_oom_probe.csv ... ) & -> PID 43106, EXIT=137, "ERROR: OOM at iteration 171", 171 lignes
+Diagnostic : leak of 512 Ko/10 iterations -> malloc NULL at ulimit ; "return 137" explicite (pas SIGKILL) ; only on back shell.[toadmini@toadmini b1_lab]$ ( ulimit -v 16384; exec ./bin/sensor_daemon data/raw/daemon_burst.csv > logs/daemon.out 2> logs/daemon.err ) &
+PID=$!
+echo $PID | tee logs/daemon.pid
+[1] 42103
+42103
+[toadmini@toadmini b1_lab]$ grep -E '^(VmPeak|VmSize|VmRSS)' /proc/$PID/status
+ls -l /proc/$PID/fd
+VmPeak:	   5984 kB
+VmSize:	   5984 kB
+VmRSS:	   5056 kB
+total 0
+lrwx------ 1 toadmini toadmini 64 Dec  2 09:58 0 -> /dev/pts/3
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 1 -> /home/toadmini/b1_lab/logs/daemon.out
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 2 -> /home/toadmini/b1_lab/logs/daemon.err
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 3 -> /home/toadmini/b1_lab/data/raw/daemon_burst.csv
+[toadmini@toadmini b1_lab]$ grep -E '^(VmPeak|VmSize|VmRSS)' /proc/$PID/status
+ls -l /proc/$PID/fd
+VmPeak:	   7008 kB
+VmSize:	   7008 kB
+VmRSS:	   6080 kB
+total 0
+lrwx------ 1 toadmini toadmini 64 Dec  2 09:58 0 -> /dev/pts/3
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 1 -> /home/toadmini/b1_lab/logs/daemon.out
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 2 -> /home/toadmini/b1_lab/logs/daemon.err
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 3 -> /home/toadmini/b1_lab/data/raw/daemon_burst.csv
+[toadmini@toadmini b1_lab]$ grep -E '^(VmPeak|VmSize|VmRSS)' /proc/$PID/status
+ls -l /proc/$PID/fd
+VmPeak:	   8544 kB
+VmSize:	   8544 kB
+VmRSS:	   7616 kB
+total 0
+lrwx------ 1 toadmini toadmini 64 Dec  2 09:58 0 -> /dev/pts/3
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 1 -> /home/toadmini/b1_lab/logs/daemon.out
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 2 -> /home/toadmini/b1_lab/logs/daemon.err
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 3 -> /home/toadmini/b1_lab/data/raw/daemon_burst.csv
+[toadmini@toadmini b1_lab]$ grep -E '^(VmPeak|VmSize|VmRSS)' /proc/$PID/status
+ls -l /proc/$PID/fd
+VmPeak:	  10080 kB
+VmSize:	  10080 kB
+VmRSS:	   9152 kB
+total 0
+lrwx------ 1 toadmini toadmini 64 Dec  2 09:58 0 -> /dev/pts/3
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 1 -> /home/toadmini/b1_lab/logs/daemon.out
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 2 -> /home/toadmini/b1_lab/logs/daemon.err
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 3 -> /home/toadmini/b1_lab/data/raw/daemon_burst.csv
+[toadmini@toadmini b1_lab]$ grep -E '^(VmPeak|VmSize|VmRSS)' /proc/$PID/status
+ls -l /proc/$PID/fd
+VmPeak:	  11104 kB
+VmSize:	  11104 kB
+VmRSS:	  10176 kB
+total 0
+lrwx------ 1 toadmini toadmini 64 Dec  2 09:58 0 -> /dev/pts/3
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 1 -> /home/toadmini/b1_lab/logs/daemon.out
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 2 -> /home/toadmini/b1_lab/logs/daemon.err
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 3 -> /home/toadmini/b1_lab/data/raw/daemon_burst.csv
+[toadmini@toadmini b1_lab]$ grep -E '^(VmPeak|VmSize|VmRSS)' /proc/$PID/status
+ls -l /proc/$PID/fd
+VmPeak:	  12640 kB
+VmSize:	  12640 kB
+VmRSS:	  11712 kB
+total 0
+lrwx------ 1 toadmini toadmini 64 Dec  2 09:58 0 -> /dev/pts/3
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 1 -> /home/toadmini/b1_lab/logs/daemon.out
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 2 -> /home/toadmini/b1_lab/logs/daemon.err
+l-wx------ 1 toadmini toadmini 64 Dec  2 09:58 3 -> /home/toadmini/b1_lab/data/raw/daemon_burst.csv
+[toadmini@toadmini b1_lab]$ grep -E '^(VmPeak|VmSize|VmRSS)' /proc/$PID/status
+ls -l /proc/$PID/fd
+grep: /proc/42103/status: No such file or directory
+[1]+  Done                       ( ulimit -v 16384; exec ./bin/sensor_daemon data/raw/daemon_burst.csv > logs/daemon.out 2> logs/daemon.err )
+ls: cannot access '/proc/42103/fd': No such file or directory
+[toadmini@toadmini b1_lab]$
+
+
+PID = 42103
+
+Compilation : gcc -Wall -Wextra -O2 src/sensor_daemon.c -o bin/sensor_daemon 
+Running 16 Mo : ( ulimit -v 16384; exec ./bin/sensor_daemon data/raw/daemon_burst.csv > logs/daemon.out 2> logs/daemon.err ) & -> PID 42103
 Run 16 Mo : EXIT=0, stderr vide, 200 lignes ; VmRSS 2236 kB -> 6588 kB en 2 s
 Run 12 Mo : ( ulimit -v 12288; ... daemon_oom_probe.csv ... ) & -> PID 43106, EXIT=137, "ERROR: OOM at iteration 171", 171 lignes
 Diagnostic : leak of 512 Ko/10 iterations -> malloc NULL at ulimit ; "return 137" explicite (pas SIGKILL) ; only on back shell.
